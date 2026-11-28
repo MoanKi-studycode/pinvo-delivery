@@ -7,6 +7,7 @@ import {
 } from 'fastify-type-provider-zod';
 import { ok } from './common/response.js';
 import { env } from './config/env.js';
+import { auditRoutes } from './modules/audit/audit.routes.js';
 import { authRoutes } from './modules/auth/auth.routes.js';
 import { codRoutes } from './modules/cod/cod.routes.js';
 import { customersRoutes } from './modules/customers/customer.routes.js';
@@ -75,6 +76,7 @@ export async function buildApp(options: BuildAppOptions = {}): Promise<FastifyIn
         routingDeps: options.routingDeps,
       });
       await apiV1.register(codRoutes);
+      await apiV1.register(auditRoutes);
     },
     { prefix: '/api/v1' },
   );

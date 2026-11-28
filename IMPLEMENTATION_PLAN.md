@@ -67,10 +67,10 @@ Thực hiện tuần tự từ Phase 0 đến Phase 6. Chỉ đánh dấu `[x]` 
 ---
 
 ## Phase 5: Web Admin (React 18 + Vite + Tailwind + MapLibre GL JS)
-- [ ] Dựng khung React + Vite + Tailwind + React Query + Auth Guard (chỉ cho phép `SUPER_ADMIN` và `SHOP_OWNER`).
-- [ ] Màn hình `SUPER_ADMIN`: Quản lý danh sách `shops` (tạo mới, đổi gói, khóa/mở khóa), xem thống kê hệ thống.
-- [ ] Màn hình `SHOP_OWNER` (Desktop Dispatch): Giao diện chia đôi (Danh sách đơn chờ giao + Bản đồ MapLibre hiển thị điểm giao & vùng ngập), nút *"Tự động chia tuyến"*, kéo-thả chuyển shipper, bảng đối soát COD & xem `audit_logs`.
-- [ ] **Verify Phase 5:** Chạy `pnpm --filter @sme/web-admin typecheck && pnpm --filter @sme/web-admin build`.
+- [x] Dựng khung React + Vite + Tailwind + React Query + Auth Guard (chỉ cho phép `SUPER_ADMIN` và `SHOP_OWNER`).
+- [x] Màn hình `SUPER_ADMIN`: Quản lý danh sách `shops` (tạo mới, đổi gói, khóa/mở khóa), xem thống kê hệ thống.
+- [x] Màn hình `SHOP_OWNER` (Desktop Dispatch): Giao diện chia đôi (Danh sách đơn chờ giao + Bản đồ MapLibre hiển thị điểm giao & vùng ngập), nút *"Tự động chia tuyến"*, kéo-thả chuyển shipper, bảng đối soát COD & xem `audit_logs`.
+- [x] **Verify Phase 5:** Chạy `pnpm --filter @sme/web-admin typecheck && pnpm --filter @sme/web-admin build`.
 
 ---
 
