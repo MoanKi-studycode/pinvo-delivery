@@ -1,0 +1,10 @@
+{
+  "name": "@sme/web-admin",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "React 18 + Vite Web Admin for SME Delivery Platform",
+  "dependencies": {
+    "@sme/shared-contracts": "workspace:*"
+  }
+}

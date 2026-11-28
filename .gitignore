@@ -1,0 +1,63 @@
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Node & pnpm
+node_modules/
+.pnpm-store/
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build & compile outputs
+dist/
+build/
+out/
+*.tsbuildinfo
+coverage/
+
+# Flutter & Android (apps/mobile)
+apps/mobile/.dart_tool/
+apps/mobile/.packages
+apps/mobile/.flutter-plugins
+apps/mobile/.flutter-plugins-dependencies
+apps/mobile/build/
+apps/mobile/android/.gradle/
+apps/mobile/android/local.properties
+apps/mobile/android/key.properties
+*.apk
+*.aab
+*.jks
+*.keystore
+
+# Local infra / database dumps
+infra/postgres/data/
+infra/redis/data/
+*.sql.gz
+*.dump
+
+# Logs & temporary files
+logs/
+*.log
+tmp/
+temp/
+*.tmp
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.idea/
+*.swp
+*.swo
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+
+# AI Agent local/temporary files
+.claude/
+.cursor/
+.gemini/
+.antigravity/
+.codex/

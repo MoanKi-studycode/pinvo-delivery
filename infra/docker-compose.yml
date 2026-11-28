@@ -1,0 +1,112 @@
+services:
+  postgres:
+    image: postgis/postgis:16-3.4-alpine
+    container_name: sme_postgres
+    restart: unless-stopped
+    mem_limit: 768m
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-sme_delivery}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres_dev_password}
+      DB_APP_USER: ${DB_APP_USER:-app_user}
+      DB_APP_PASSWORD: ${DB_APP_PASSWORD:-app_user_dev_password}
+      TZ: UTC
+    command:
+      - postgres
+      - -c
+      - shared_buffers=192MB
+      - -c
+      - effective_cache_size=384MB
+      - -c
+      - work_mem=4MB
+      - -c
+      - maintenance_work_mem=64MB
+      - -c
+      - max_connections=50
+      - -c
+      - wal_buffers=8MB
+      - -c
+      - checkpoint_completion_target=0.9
+      - -c
+      - random_page_cost=1.1
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./postgres/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-sme_delivery}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    networks:
+      - sme_net
+
+  redis:
+    image: redis:7-alpine
+    container_name: sme_redis
+    restart: unless-stopped
+    mem_limit: 128m
+    environment:
+      REDISCLI_AUTH: ${REDIS_PASSWORD:-redis_dev_password}
+    # noeviction is required for BullMQ integrity and auth revocation safety.
+    command:
+      - redis-server
+      - --maxmemory
+      - 96mb
+      - --maxmemory-policy
+      - noeviction
+      - --appendonly
+      - "yes"
+      - --appendfsync
+      - everysec
+      - --requirepass
+      - ${REDIS_PASSWORD:-redis_dev_password}
+    ports:
+      - "127.0.0.1:${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - sme_net
+
+  api:
+    image: sme-delivery-api:latest
+    build:
+      context: ..
+      dockerfile: apps/api/Dockerfile
+    container_name: sme_api
+    restart: unless-stopped
+    mem_limit: 512m
+    env_file:
+      - path: ../.env
+        required: false
+    environment:
+      NODE_ENV: ${NODE_ENV:-production}
+      NODE_OPTIONS: --max-old-space-size=384
+      HOST: 0.0.0.0
+      PORT: ${PORT:-3000}
+      DATABASE_URL: postgresql://${DB_APP_USER:-app_user}:${DB_APP_PASSWORD:-app_user_dev_password}@postgres:5432/${POSTGRES_DB:-sme_delivery}
+      REDIS_URL: redis://:${REDIS_PASSWORD:-redis_dev_password}@redis:6379
+    ports:
+      - "${PORT:-3000}:3000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - sme_net
+
+volumes:
+  pg_data:
+  redis_data:
+
+networks:
+  sme_net:
+    driver: bridge
