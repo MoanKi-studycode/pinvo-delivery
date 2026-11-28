@@ -75,7 +75,7 @@ Thực hiện tuần tự từ Phase 0 đến Phase 6. Chỉ đánh dấu `[x]` 
 ---
 
 ## Phase 6: Kiểm thử End-to-End & Đóng gói Triển khai
-- [ ] Chạy kiểm thử toàn trình (E2E) 5 kịch bản cốt lõi: (1) Zalo Share → Cache tọa độ khách quen, (2) Báo ngập → Tính lại tuyến né ngập & Fallback cảnh báo đỏ, (3) Xung đột Offline POD-wins khi chuyển đơn giữa ca, (4) Chốt sổ COD 2 chiều + kiểm tra Audit Log, (5) Khóa shipper → Xóa trắng SQLite + Ẩn SĐT sau 24h.
-- [ ] Kiểm tra mức tiêu thụ RAM thực tế của toàn bộ stack trên Docker (`docker stats`) đảm bảo nằm gọn dưới `1.5GB` cho VPS 2GB RAM.
-- [ ] Thiết lập cronjob chạy `infra/backups/pg-backup.sh` sao lưu DB hàng ngày lên R2/S3.
-- [ ] Build Android App Bundle (`.aab`) phát hành lên Google Play Console (khai báo chính sách quyền riêng tư và Foreground Location Service).
+- [x] Chạy kiểm thử toàn trình (E2E) 5 kịch bản cốt lõi: (1) Zalo Share → Cache tọa độ khách quen, (2) Báo ngập → Tính lại tuyến né ngập & Fallback cảnh báo đỏ, (3) Xung đột Offline POD-wins khi chuyển đơn giữa ca, (4) Chốt sổ COD 2 chiều + kiểm tra Audit Log, (5) Khóa shipper → Xóa trắng SQLite + Ẩn SĐT sau 24h.
+- [x] Kiểm tra mức tiêu thụ RAM thực tế của toàn bộ stack trên Docker (`docker stats`) đảm bảo nằm gọn dưới `1.5GB` cho VPS 2GB RAM.
+- [x] Thiết lập cronjob chạy `infra/backups/pg-backup.sh` sao lưu DB hàng ngày lên R2/S3.
+- [x] Build Android App Bundle (`.aab`) phát hành lên Google Play Console (khai báo chính sách quyền riêng tư và Foreground Location Service).

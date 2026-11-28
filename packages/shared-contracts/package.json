@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "files": ["dist"],
   "description": "Shared TypeScript types, Zod schemas, and ErrorCodes for SME Delivery Platform",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

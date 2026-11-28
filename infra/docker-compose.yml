@@ -94,12 +94,18 @@ services:
       DATABASE_URL: postgresql://${DB_APP_USER:-app_user}:${DB_APP_PASSWORD:-app_user_dev_password}@postgres:5432/${POSTGRES_DB:-sme_delivery}
       REDIS_URL: redis://:${REDIS_PASSWORD:-redis_dev_password}@redis:6379
     ports:
-      - "${PORT:-3000}:3000"
+      - "127.0.0.1:${PORT:-3000}:${PORT:-3000}"
     depends_on:
       postgres:
         condition: service_healthy
       redis:
         condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:${PORT:-3000}/health >/dev/null 2>&1 || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
     networks:
       - sme_net
 
