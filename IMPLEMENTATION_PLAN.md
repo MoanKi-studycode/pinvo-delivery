@@ -53,16 +53,16 @@ Thực hiện tuần tự từ Phase 0 đến Phase 6. Chỉ đánh dấu `[x]` 
 ---
 
 ## Phase 4: Mobile App Android (Flutter — Riverpod + Drift + MapLibre)
-- [ ] Cấu hình `AndroidManifest.xml`:
+- [x] Cấu hình `AndroidManifest.xml`:
   - Thêm `<intent-filter>` cho `ACTION_SEND` (`text/plain`) để nhận trực tiếp chia sẻ từ Zalo.
   - Khai báo Foreground Location Service (`FOREGROUND_SERVICE_LOCATION`) — **KHÔNG** khai báo `ACCESS_BACKGROUND_LOCATION`.
-- [ ] Dựng `core/database` (Drift SQLite): Bảng cục bộ `local_routes`, `local_orders`, `local_hazards`, `sync_queue`.
-- [ ] Dựng `core/network` (Dio + `AuthInterceptor`): Tự refresh token; khi gặp `401 TOKEN_REVOKED` lập tức xóa trắng Drift DB và đẩy về màn hình Login.
-- [ ] Dựng `core/sync`: Background connectivity listener tự nén ảnh (`flutter_image_compress` <= 250KB), upload lên S3/R2 qua Presigned URL rồi gọi `POST /orders/sync-batch`.
-- [ ] Dựng màn hình phân nhánh theo role sau khi đăng nhập:
+- [x] Dựng `core/database` (Drift SQLite): Bảng cục bộ `local_routes`, `local_orders`, `local_hazards`, `sync_queue`.
+- [x] Dựng `core/network` (Dio + `AuthInterceptor`): Tự refresh token; khi gặp `401 TOKEN_REVOKED` lập tức xóa trắng Drift DB và đẩy về màn hình Login.
+- [x] Dựng `core/sync`: Background connectivity listener tự nén ảnh (`flutter_image_compress` <= 250KB), upload lên S3/R2 qua Presigned URL rồi gọi `POST /orders/sync-batch`.
+- [x] Dựng màn hình phân nhánh theo role sau khi đăng nhập:
   - **`SHOP_OWNER`:** Màn hình nhận Share/Paste Zalo lên đơn nhanh (có popup xử lý lệch >200m / chấm ghim tay), Danh sách đơn + Chuyển shipper giữa ca, Bản đồ phân tuyến & tắt vùng ngập sớm, Màn hình xác nhận COD 2 chiều.
   - **`SHIPPER`:** Nút *"Bắt đầu/Kết thúc ca giao"* (bật/tắt Foreground Service), Danh sách điểm dừng tối ưu (kèm cảnh báo đỏ nếu `has_hazard_fallback = true`), Nút mở chỉ đường theo `lat,lng`, Màn hình chụp POD + tùy chọn *"Cập nhật tọa độ cửa nhà"*, Nút **Báo ngập 1 chạm**, Màn hình chốt sổ COD cuối ca.
-- [ ] **Verify Phase 4:** Chạy `flutter analyze && flutter test` và test thực tế trên máy ảo/thiết bị Android: Share link Zalo → Tạo đơn → Tắt mạng giao hàng → Bật mạng đồng bộ.
+- [x] **Verify Phase 4:** Chạy `flutter analyze && flutter test` và test thực tế trên máy ảo/thiết bị Android: Share link Zalo → Tạo đơn → Tắt mạng giao hàng → Bật mạng đồng bộ.
 
 ---
 
