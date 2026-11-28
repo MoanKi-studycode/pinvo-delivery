@@ -4,7 +4,32 @@
   "private": true,
   "type": "module",
   "description": "Fastify 5 Backend API for SME Delivery Platform",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "db:migrate": "tsx ./node_modules/knex/bin/cli.js --knexfile knexfile.ts migrate:latest",
+    "db:rollback": "tsx ./node_modules/knex/bin/cli.js --knexfile knexfile.ts migrate:rollback",
+    "db:seed": "tsx ./node_modules/knex/bin/cli.js --knexfile knexfile.ts seed:run"
+  },
   "dependencies": {
-    "@sme/shared-contracts": "workspace:*"
+    "@sme/shared-contracts": "workspace:*",
+    "argon2": "^0.43.0",
+    "dotenv": "^16.4.7",
+    "knex": "^3.1.0",
+    "pg": "^8.13.3",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.20.0",
+    "@types/node": "^22.13.0",
+    "@types/pg": "^8.11.11",
+    "eslint": "^9.20.0",
+    "prettier": "^3.5.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3",
+    "typescript-eslint": "^8.24.0",
+    "vitest": "^3.0.7"
   }
 }

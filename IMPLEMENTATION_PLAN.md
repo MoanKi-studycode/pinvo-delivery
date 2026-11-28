@@ -18,14 +18,14 @@ Thực hiện tuần tự từ Phase 0 đến Phase 6. Chỉ đánh dấu `[x]` 
 ---
 
 ## Phase 1: Cơ sở dữ liệu PostgreSQL + PostGIS + RLS
-- [ ] Cấu hình `apps/api/knexfile.ts` và `apps/api/src/config/env.ts` (Zod validation, fail-fast nếu thiếu biến môi trường).
-- [ ] Viết Migration 01: Tạo bảng `shops`, `users`, `customers`, `customer_addresses` (kèm GiST index cho `location`).
-- [ ] Viết Migration 02: Tạo bảng `routes`, `orders`, `route_stops`, `order_reassignments`, `cod_settlements`, `hazard_zones` (kèm GiST index cho `area` và `delivery_location`).
-- [ ] Viết Migration 03: Tạo bảng `audit_logs` và trigger `trg_audit_append_only` cấm `UPDATE`/`DELETE`.
-- [ ] Viết Migration 04: Bật `ENABLE ROW LEVEL SECURITY` + `FORCE ROW LEVEL SECURITY` và tạo `tenant_isolation` policy cho toàn bộ bảng có `shop_id`.
-- [ ] Viết helper `withTenantTx(user, callback)` trong `apps/api/src/config/db.ts` thực thi `SET LOCAL app.current_shop_id` & `SET LOCAL app.is_super_admin`.
-- [ ] Viết seed dữ liệu mẫu (`1 SUPER_ADMIN`, `2 shops`, `2 SHOP_OWNER`, `4 SHIPPER`).
-- [ ] **Verify Phase 1:** Chạy migration + seed và chạy Integration Test chứng minh Shop A không thể đọc/sửa bản ghi của Shop B, đồng thời `UPDATE audit_logs` bị DB từ chối.
+- [x] Cấu hình `apps/api/knexfile.ts` và `apps/api/src/config/env.ts` (Zod validation, fail-fast nếu thiếu biến môi trường).
+- [x] Viết Migration 01: Tạo bảng `shops`, `users`, `customers`, `customer_addresses` (kèm GiST index cho `location`).
+- [x] Viết Migration 02: Tạo bảng `routes`, `orders`, `route_stops`, `order_reassignments`, `cod_settlements`, `hazard_zones` (kèm GiST index cho `area` và `delivery_location`).
+- [x] Viết Migration 03: Tạo bảng `audit_logs` và trigger `trg_audit_append_only` cấm `UPDATE`/`DELETE`.
+- [x] Viết Migration 04: Bật `ENABLE ROW LEVEL SECURITY` + `FORCE ROW LEVEL SECURITY` và tạo `tenant_isolation` policy cho toàn bộ bảng có `shop_id`.
+- [x] Viết helper `withTenantTx(user, callback)` trong `apps/api/src/config/db.ts` thực thi `SET LOCAL app.current_shop_id` & `SET LOCAL app.is_super_admin`.
+- [x] Viết seed dữ liệu mẫu (`1 SUPER_ADMIN`, `2 shops`, `2 SHOP_OWNER`, `4 SHIPPER`).
+- [x] **Verify Phase 1:** Chạy migration + seed và chạy Integration Test chứng minh Shop A không thể đọc/sửa bản ghi của Shop B, đồng thời `UPDATE audit_logs` bị DB từ chối.
 
 ---
 
