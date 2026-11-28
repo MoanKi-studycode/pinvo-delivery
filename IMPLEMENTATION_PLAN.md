@@ -30,14 +30,14 @@ Thực hiện tuần tự từ Phase 0 đến Phase 6. Chỉ đánh dấu `[x]` 
 ---
 
 ## Phase 2: Core Backend — Auth, SSRF Guard, Zalo Parser & Orders
-- [ ] Dựng khung Fastify 5 (`app.ts`, `server.ts`, `error-handler.plugin.ts`, `@fastify/cors`, `@fastify/rate-limit`, `fastify-type-provider-zod`).
-- [ ] Xây dựng `modules/auth`: `POST /auth/login` (Argon2id), `POST /auth/refresh`, `POST /auth/logout`, `auth.plugin.ts` kiểm tra JWT + Redis `revoked_user:<id>`.
-- [ ] Xây dựng `modules/shops`: CRUD shop cho `SUPER_ADMIN`, tạo/khóa shipper (`POST /shops/shippers/:id/revoke`) cho `SHOP_OWNER`.
-- [ ] Xây dựng `common/ssrf-guard.ts`: Allowlist domain + DNS lookup chặn private/loopback/link-local IP + manual redirect tối đa 3 hop + timeout 3000ms.
-- [ ] Xây dựng `modules/zalo-parser`: Tách SĐT VN, giải mã `maps.app.goo.gl` qua `ssrf-guard`, trích xuất `{ lat, lng }` theo thứ tự `!3d!4d` → `q=/ll=` → `@lat,lng`, đối chiếu bảng `customers` + `ST_Distance` trả `distanceWarningMeters`.
-- [ ] Xây dựng `modules/customers` & `modules/orders`: CRUD đơn hàng có `Idempotency-Key`, cập nhật trạng thái, chuyển đơn giữa ca (`POST /orders/:id/reassign` + ghi `order_reassignments` & `audit_logs`), và bộ lọc `common/pii-masker.ts` che SĐT/tọa độ sau 24h cho `SHIPPER`.
-- [ ] Xây dựng `POST /orders/sync-batch`: Xử lý hàng đợi Offline từ Flutter với quy tắc xung đột **POD-wins** (`sync_conflict_flag = true` + ghi `audit_logs` + hủy stop ở tuyến shipper cũ).
-- [ ] **Verify Phase 2:** Pass 100% Unit & Integration Tests cho `ssrf-guard`, `zalo-parser`, `auth revocation`, `pii-masker` và `sync-batch` conflict.
+- [x] Dựng khung Fastify 5 (`app.ts`, `server.ts`, `error-handler.plugin.ts`, `@fastify/cors`, `@fastify/rate-limit`, `fastify-type-provider-zod`).
+- [x] Xây dựng `modules/auth`: `POST /auth/login` (Argon2id), `POST /auth/refresh`, `POST /auth/logout`, `auth.plugin.ts` kiểm tra JWT + Redis `revoked_user:<id>`.
+- [x] Xây dựng `modules/shops`: CRUD shop cho `SUPER_ADMIN`, tạo/khóa shipper (`POST /shops/shippers/:id/revoke`) cho `SHOP_OWNER`.
+- [x] Xây dựng `common/ssrf-guard.ts`: Allowlist domain + DNS lookup chặn private/loopback/link-local IP + manual redirect tối đa 3 hop + timeout 3000ms.
+- [x] Xây dựng `modules/zalo-parser`: Tách SĐT VN, giải mã `maps.app.goo.gl` qua `ssrf-guard`, trích xuất `{ lat, lng }` theo thứ tự `!3d!4d` → `q=/ll=` → `@lat,lng`, đối chiếu bảng `customers` + `ST_Distance` trả `distanceWarningMeters`.
+- [x] Xây dựng `modules/customers` & `modules/orders`: CRUD đơn hàng có `Idempotency-Key`, cập nhật trạng thái, chuyển đơn giữa ca (`POST /orders/:id/reassign` + ghi `order_reassignments` & `audit_logs`), và bộ lọc `common/pii-masker.ts` che SĐT/tọa độ sau 24h cho `SHIPPER`.
+- [x] Xây dựng `POST /orders/sync-batch`: Xử lý hàng đợi Offline từ Flutter với quy tắc xung đột **POD-wins** (`sync_conflict_flag = true` + ghi `audit_logs` + hủy stop ở tuyến shipper cũ).
+- [x] **Verify Phase 2:** Pass 100% Unit & Integration Tests cho `ssrf-guard`, `zalo-parser`, `auth revocation`, `pii-masker` và `sync-batch` conflict.
 
 ---
 

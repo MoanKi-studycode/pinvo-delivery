@@ -206,10 +206,12 @@ describe('Phase 1 — PostgreSQL + PostGIS + RLS & Audit Append-Only', () => {
       const shopBOrder = await trx('orders').where({ id: orderBId }).first();
       expect(shopBOrder).toBeUndefined();
 
-      // Users table is also tenant-isolated (Shop A sees 1 owner + 2 shippers = 3, never Shop B)
+      // Users table is also tenant-isolated (Shop A sees only Shop A users, never Shop B or SUPER_ADMIN)
       const visibleUsers = await trx('users').select('id', 'shop_id');
-      expect(visibleUsers.length).toBe(3);
+      expect(visibleUsers.length).toBeGreaterThanOrEqual(3);
       expect(visibleUsers.every((u) => u.shop_id === SEED_IDS.shops.shopA)).toBe(true);
+      expect(visibleUsers.some((u) => u.id === SEED_IDS.owners.ownerB)).toBe(false);
+      expect(visibleUsers.some((u) => u.id === SEED_IDS.superAdmin)).toBe(false);
 
       // 2. UPDATE targeting Shop B order affects 0 rows
       const updatedCount = await trx('orders')

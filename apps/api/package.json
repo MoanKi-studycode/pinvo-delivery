@@ -5,6 +5,8 @@
   "type": "module",
   "description": "Fastify 5 Backend API for SME Delivery Platform",
   "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "node dist/server.js",
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "lint": "eslint .",
@@ -14,9 +16,15 @@
     "db:seed": "tsx ./node_modules/knex/bin/cli.js --knexfile knexfile.ts seed:run"
   },
   "dependencies": {
+    "@fastify/cors": "^10.0.2",
+    "@fastify/jwt": "^9.0.4",
+    "@fastify/rate-limit": "^10.2.2",
     "@sme/shared-contracts": "workspace:*",
     "argon2": "^0.43.0",
     "dotenv": "^16.4.7",
+    "fastify": "^5.2.1",
+    "fastify-type-provider-zod": "^4.0.2",
+    "ioredis": "^5.5.0",
     "knex": "^3.1.0",
     "pg": "^8.13.3",
     "zod": "^3.24.2"
@@ -25,8 +33,10 @@
     "@eslint/js": "^9.20.0",
     "@types/node": "^22.13.0",
     "@types/pg": "^8.11.11",
+    "@types/supertest": "^6.0.2",
     "eslint": "^9.20.0",
     "prettier": "^3.5.0",
+    "supertest": "^7.0.0",
     "tsx": "^4.19.3",
     "typescript": "^5.7.3",
     "typescript-eslint": "^8.24.0",
