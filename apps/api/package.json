@@ -16,14 +16,18 @@
     "db:seed": "tsx ./node_modules/knex/bin/cli.js --knexfile knexfile.ts seed:run"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.750.0",
+    "@aws-sdk/s3-request-presigner": "^3.750.0",
     "@fastify/cors": "^10.0.2",
     "@fastify/jwt": "^9.0.4",
     "@fastify/rate-limit": "^10.2.2",
     "@sme/shared-contracts": "workspace:*",
     "argon2": "^0.43.0",
+    "bullmq": "^5.41.0",
     "dotenv": "^16.4.7",
     "fastify": "^5.2.1",
     "fastify-type-provider-zod": "^4.0.2",
+    "firebase-admin": "^13.1.0",
     "ioredis": "^5.5.0",
     "knex": "^3.1.0",
     "pg": "^8.13.3",

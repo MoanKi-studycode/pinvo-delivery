@@ -8,8 +8,12 @@ import {
 import { ok } from './common/response.js';
 import { env } from './config/env.js';
 import { authRoutes } from './modules/auth/auth.routes.js';
+import { codRoutes } from './modules/cod/cod.routes.js';
 import { customersRoutes } from './modules/customers/customer.routes.js';
+import { hazardsRoutes, type HazardsPluginOptions } from './modules/hazards/hazard.routes.js';
+import { mediaRoutes, type MediaPluginOptions } from './modules/media/media.routes.js';
 import { ordersRoutes } from './modules/orders/order.routes.js';
+import { routingRoutes, type RoutingPluginOptions } from './modules/routing/routing.routes.js';
 import { shopsRoutes } from './modules/shops/shop.routes.js';
 import {
   zaloParserRoutes,
@@ -22,6 +26,9 @@ import { rateLimitPlugin } from './plugins/rate-limit.plugin.js';
 export interface BuildAppOptions {
   logger?: boolean;
   zaloParserDeps?: ZaloParserPluginOptions['zaloParserDeps'];
+  mediaDeps?: MediaPluginOptions['mediaDeps'];
+  hazardDeps?: HazardsPluginOptions['hazardDeps'];
+  routingDeps?: RoutingPluginOptions['routingDeps'];
 }
 
 export async function buildApp(options: BuildAppOptions = {}): Promise<FastifyInstance> {
@@ -58,6 +65,16 @@ export async function buildApp(options: BuildAppOptions = {}): Promise<FastifyIn
       });
       await apiV1.register(customersRoutes);
       await apiV1.register(ordersRoutes);
+      await apiV1.register(mediaRoutes, {
+        mediaDeps: options.mediaDeps,
+      });
+      await apiV1.register(hazardsRoutes, {
+        hazardDeps: options.hazardDeps,
+      });
+      await apiV1.register(routingRoutes, {
+        routingDeps: options.routingDeps,
+      });
+      await apiV1.register(codRoutes);
     },
     { prefix: '/api/v1' },
   );

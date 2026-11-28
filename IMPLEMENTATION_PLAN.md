@@ -42,13 +42,13 @@ Thực hiện tuần tự từ Phase 0 đến Phase 6. Chỉ đánh dấu `[x]` 
 ---
 
 ## Phase 3: Routing Né Ngập, Hazards, Media R2/S3 & COD 2 Chiều
-- [ ] Xây dựng `modules/media`: `POST /media/presigned-upload` sinh Presigned PUT URL lên Cloudflare R2 / AWS S3 (giới hạn MIME `image/webp|image/jpeg` và size `<= 500KB`).
-- [ ] Xây dựng `modules/hazards`: `POST /hazards` (tạo PostGIS Polygon bằng `ST_Buffer(center_point, radiusMeters)` + `expires_at = NOW() + 2.5h`), `GET /hazards/active`, `PATCH /hazards/:id/dismiss` (ghi `audit_logs`).
-- [ ] Xây dựng `modules/routing/adapters`: Interface `IGeoAdapter` + `GoongAdapter`, `VietmapAdapter`, `OrsAdapter` (truyền GeoJSON MultiPolygon vào `options.avoid_polygons`).
-- [ ] Xây dựng `modules/routing/optimizer`: Balanced K-Means phân cụm đơn theo số shipper + 2-Opt có phạt trễ `time_window_end` + cơ chế fallback tuyến thường (`has_hazard_fallback = true`) khi ORS lỗi hoặc vùng ngập bọc điểm giao.
-- [ ] Xây dựng `POST /routes/auto-assign` & `GET /routes/my-active` (tự tăng `trip_sequence` theo ngày) + tích hợp gửi Push FCM qua BullMQ worker.
-- [ ] Xây dựng `modules/cod`: `POST /cod/settlements/submit` (tự tổng hợp tách riêng `total_cod_goods` và `total_shipping_collected`) và `POST /cod/settlements/:id/confirm` (ghi `audit_logs`).
-- [ ] **Verify Phase 3:** Chạy `pnpm --filter @sme/api typecheck && pnpm --filter @sme/api lint && pnpm --filter @sme/api test` (bao gồm mock test ORS fallback).
+- [x] Xây dựng `modules/media`: `POST /media/presigned-upload` sinh Presigned PUT URL lên Cloudflare R2 / AWS S3 (giới hạn MIME `image/webp|image/jpeg` và size `<= 500KB`).
+- [x] Xây dựng `modules/hazards`: `POST /hazards` (tạo PostGIS Polygon bằng `ST_Buffer(center_point, radiusMeters)` + `expires_at = NOW() + 2.5h`), `GET /hazards/active`, `PATCH /hazards/:id/dismiss` (ghi `audit_logs`).
+- [x] Xây dựng `modules/routing/adapters`: Interface `IGeoAdapter` + `GoongAdapter`, `VietmapAdapter`, `OrsAdapter` (truyền GeoJSON MultiPolygon vào `options.avoid_polygons`).
+- [x] Xây dựng `modules/routing/optimizer`: Balanced K-Means phân cụm đơn theo số shipper + 2-Opt có phạt trễ `time_window_end` + cơ chế fallback tuyến thường (`has_hazard_fallback = true`) khi ORS lỗi hoặc vùng ngập bọc điểm giao.
+- [x] Xây dựng `POST /routes/auto-assign` & `GET /routes/my-active` (tự tăng `trip_sequence` theo ngày) + tích hợp gửi Push FCM qua BullMQ worker.
+- [x] Xây dựng `modules/cod`: `POST /cod/settlements/submit` (tự tổng hợp tách riêng `total_cod_goods` và `total_shipping_collected`) và `POST /cod/settlements/:id/confirm` (ghi `audit_logs`).
+- [x] **Verify Phase 3:** Chạy `pnpm --filter @sme/api typecheck && pnpm --filter @sme/api lint && pnpm --filter @sme/api test` (bao gồm mock test ORS fallback).
 
 ---
 
